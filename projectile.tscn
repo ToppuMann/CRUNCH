@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bhq20fpc6uit6"]
+
+[ext_resource type="Script" uid="uid://cafkelj0jbgxb" path="res://projectile.gd" id="1_qxf0c"]
+[ext_resource type="Texture2D" uid="uid://d1xtbv43svhkt" path="res://Ammo..png" id="2_qxf0c"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 14.035668
+
+[node name="Projectile" type="Area2D" unique_id=44150572 groups=["Projectiles"]]
+collision_layer = 8
+collision_mask = 6
+script = ExtResource("1_qxf0c")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1708578577]
+position = Vector2(0.272, 0)
+scale = Vector2(4.5, 4.5)
+texture = ExtResource("2_qxf0c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2021032475]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

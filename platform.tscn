@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://by8x4kdtigc4h"]
+
+[ext_resource type="Texture2D" uid="uid://w8m3vgmo5yff" path="res://moving.png" id="1_mi635"]
+[ext_resource type="Script" uid="uid://j0cx734jbt21" path="res://moving_platform.gd" id="1_s8bxr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+
+[sub_resource type="Animation" id="Animation_c1gtx"]
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PathFollow2D:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ry5bi"]
+resource_name = "move_platform"
+length = 3.0000000000000004
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PathFollow2D:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(-1.54, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ph1ng"]
+_data = {
+&"RESET": SubResource("Animation_c1gtx"),
+&"move_platform": SubResource("Animation_ry5bi")
+}
+
+[node name="Platform" type="Path2D" unique_id=1986819236]
+script = ExtResource("1_s8bxr")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="." unique_id=114255403]
+rotates = false
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="PathFollow2D" unique_id=620600474]
+collision_layer = 16
+
+[node name="Sprite2D" type="Sprite2D" parent="PathFollow2D/AnimatableBody2D" unique_id=499044385]
+scale = Vector2(7, 7)
+texture = ExtResource("1_mi635")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/AnimatableBody2D" unique_id=123700597]
+scale = Vector2(21.79, 10.63)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="PathFollow2D" unique_id=1351838178]
+remote_path = NodePath("../AnimatableBody2D")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1436423168]
+libraries/ = SubResource("AnimationLibrary_ph1ng")

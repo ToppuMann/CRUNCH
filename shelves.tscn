@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ctwp3y80w6red"]
+
+[ext_resource type="Texture2D" uid="uid://d018pxcj08ymt" path="res://Sprites/Props/Shelves.png" id="1_fpacg"]
+
+[node name="Shelves" type="Node2D" unique_id=1059634156]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=48630044]
+scale = Vector2(7, 7)
+texture = ExtResource("1_fpacg")
