@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Group 14 - Game Tech Assignment Part 1"
-run/main_scene="uid://bg6c317itx555"
+run/main_scene="uid://dppe6tviljmvl"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
@@ -20,8 +20,11 @@ ScoreManager="*uid://c3jx4lcylsy0m"
 
 [display]
 
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1600
+window/size/window_height_override=900
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [input]
 

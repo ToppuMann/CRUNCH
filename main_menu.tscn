@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://dppe6tviljmvl"]
+
+[ext_resource type="Script" uid="uid://dirtlmoukcbd4" path="res://main_menu.gd" id="1_7vrkn"]
+[ext_resource type="FontFile" uid="uid://jnuqvoorqchd" path="res://Daydream DEMO.otf" id="2_fu7sn"]
+[ext_resource type="Texture2D" uid="uid://dwe2y2uhsdxhl" path="res://snap2026-12-08-18-47-05.png" id="2_jix8l"]
+
+[node name="MainMenu" type="Control" unique_id=303469559]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7vrkn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=57166300]
+position = Vector2(962, 547.25006)
+scale = Vector2(2.01875, 1.3793751)
+texture = ExtResource("2_jix8l")
+
+[node name="Title" type="Label" parent="." unique_id=903634999]
+layout_mode = 0
+offset_left = 649.0
+offset_top = 122.0
+offset_right = 1281.0
+offset_bottom = 277.0
+theme_override_colors/font_color = Color(1, 0.8509804, 0.4862745, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 6
+theme_override_fonts/font = ExtResource("2_fu7sn")
+theme_override_font_sizes/font_size = 95
+text = "CRUNCH"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="." unique_id=349328826]
+layout_mode = 0
+offset_left = 656.0
+offset_top = 436.0
+offset_right = 1266.0
+offset_bottom = 807.0
+alignment = 1
+
+[node name="Play" type="Button" parent="Buttons" unique_id=947521966]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fu7sn")
+theme_override_font_sizes/font_size = 69
+text = "Play"
+
+[node name="Load" type="Button" parent="Buttons" unique_id=54722963]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fu7sn")
+theme_override_font_sizes/font_size = 69
+text = "Load Save"
+
+[node name="Exit" type="Button" parent="Buttons" unique_id=1120106417]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fu7sn")
+theme_override_font_sizes/font_size = 69
+text = "Exit"
+
+[node name="LoadSlots" type="VBoxContainer" parent="." unique_id=1780221601]
+visible = false
+layout_mode = 0
+offset_left = 617.0
+offset_top = 357.0
+offset_right = 1312.0
+offset_bottom = 853.0
+
+[node name="Slot1Button" type="Button" parent="LoadSlots" unique_id=554114906]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fu7sn")
+theme_override_font_sizes/font_size = 69
+text = "SAVE SLOT 1"
+
+[node name="Slot2Button" type="Button" parent="LoadSlots" unique_id=1800267557]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fu7sn")
+theme_override_font_sizes/font_size = 69
+text = "SAVE SLOT 2"
+
+[node name="Slot3Button" type="Button" parent="LoadSlots" unique_id=642128967]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fu7sn")
+theme_override_font_sizes/font_size = 69
+text = "SAVE SLOT 3"
+
+[node name="BackButton" type="Button" parent="LoadSlots" unique_id=2117369689]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fu7sn")
+theme_override_font_sizes/font_size = 69
+text = "BACK"
+
+[connection signal="pressed" from="Buttons/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Buttons/Load" to="." method="_on_load_pressed"]
+[connection signal="pressed" from="Buttons/Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="LoadSlots/Slot1Button" to="." method="_on_slot_1_pressed"]
+[connection signal="pressed" from="LoadSlots/Slot2Button" to="." method="_on_slot_2_pressed"]
+[connection signal="pressed" from="LoadSlots/Slot3Button" to="." method="_on_slot_3_pressed"]
+[connection signal="pressed" from="LoadSlots/BackButton" to="." method="_on_back_pressed"]

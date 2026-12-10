@@ -47,10 +47,52 @@ func _ready() -> void:
 	score_text.text = str(displayed_score)
 
 
+# SAVE DATA
 func get_save_data():
 	return {
-		"position": [position.x, position.y],
+		"position": [global_position.x, global_position.y],
+		"health": health
 	}
+
+
+# LOAD DATA
+func load_save_data(data):
+	# Restore position
+	var pos_array = data.get("position", [])
+
+	if pos_array.size() == 2:
+		global_position = Vector2(pos_array[0], pos_array[1])
+
+	# Restore exact saved health
+	health = data.get("health", max_health)
+	health_changed.emit(health)
+
+	# Reset movement
+	velocity = Vector2.ZERO
+	conveyor_velocity = Vector2.ZERO
+
+	# Reset player status
+	is_dead = false
+	invulnerable = false
+	is_climbing = false
+	jumps_left = 2
+	facing_direction = 1
+
+	# Restore player visibility and collision
+	visible = true
+	collision_shape.set_deferred("disabled", false)
+
+	# Hide death screen
+	death_screen.visible = false
+
+	# Stop movement sounds
+	walk_sound.stop()
+	climb_sound.stop()
+
+	# Reset sprite
+	animated_sprite.flip_h = false
+	animated_sprite.play("idle")
+
 
 # SCORE
 func _on_score_changed(new_score: int) -> void:
