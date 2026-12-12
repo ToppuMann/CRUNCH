@@ -9,5 +9,4 @@ func _on_body_entered(body: Node2D) -> void:
 			body.health_changed.emit(body.health)
 
 			print("Healed! Health: ", body.health)
-
-			queue_free()
+	queue_free()
