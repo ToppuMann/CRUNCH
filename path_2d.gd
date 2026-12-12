@@ -1,9 +1,8 @@
 extends Path2D
 @export var loop = true
 @export var speed = 2.0
-@export var speed_scale = 1.0
+@export var speed_scale = 1.5
 
-@onready var path_follow_2d: PathFollow2D = $PathFollow2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 

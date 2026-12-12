@@ -1,18 +1,13 @@
 extends Area2D
 
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
-
+const HEAL_AMOUNT = 20
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
-		body.score +=1
-		self.queue_free()
-		print("Points: ", body.score)
+		if body.health < body.max_health:
+			body.health = min(body.health + HEAL_AMOUNT, body.max_health)
+			body.health_changed.emit(body.health)
+
+			print("Healed! Health: ", body.health)
+
+			queue_free()

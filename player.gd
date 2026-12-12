@@ -3,7 +3,7 @@ extends CharacterBody2D
 signal health_changed(new_health)
 
 # MOVEMENT
-const SPEED = 2000
+const SPEED = 500
 const JUMP_VELOCITY = -1200.0
 const CLIMB_SPEED = 450.0
 
