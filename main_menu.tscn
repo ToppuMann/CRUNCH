@@ -64,9 +64,9 @@ text = "Exit"
 visible = false
 layout_mode = 0
 offset_left = 617.0
-offset_top = 357.0
+offset_top = 475.0
 offset_right = 1312.0
-offset_bottom = 853.0
+offset_bottom = 971.0
 
 [node name="Slot1Button" type="Button" parent="LoadSlots" unique_id=554114906]
 layout_mode = 2

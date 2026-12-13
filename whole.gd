@@ -5,7 +5,7 @@ extends Node2D
 var selected_save_slot = 1
 
 
-func _ready():
+func _ready() -> void:
 	if get_tree().get_meta("load_on_start", false):
 		selected_save_slot = get_tree().get_meta("selected_save_slot", 1)
 		get_tree().set_meta("load_on_start", false)
@@ -13,7 +13,7 @@ func _ready():
 
 
 # SAVE GAME
-func save_game(slot: int):
+func save_game(slot: int) -> void:
 	var save_data = player.get_save_data()
 	save_data["score"] = ScoreManager.score
 
@@ -29,7 +29,7 @@ func save_game(slot: int):
 
 
 # LOAD GAME
-func load_game(slot: int):
+func load_game(slot: int) -> void:
 	var save_path = "user://save_%d.json" % slot
 
 	if not FileAccess.file_exists(save_path):
@@ -62,22 +62,26 @@ func load_game(slot: int):
 
 
 # SAVE SLOT BUTTONS
-func _on_save_1_pressed():
+func _on_save_1_pressed() -> void:
 	save_game(1)
 
-func _on_save_2_pressed():
+
+func _on_save_2_pressed() -> void:
 	save_game(2)
 
-func _on_save_3_pressed():
+
+func _on_save_3_pressed() -> void:
 	save_game(3)
 
 
 # LOAD SLOT BUTTONS
-func _on_load_1_pressed():
+func _on_load_1_pressed() -> void:
 	load_game(1)
 
-func _on_load_2_pressed():
+
+func _on_load_2_pressed() -> void:
 	load_game(2)
 
-func _on_load_3_pressed():
+
+func _on_load_3_pressed() -> void:
 	load_game(3)

@@ -1,7 +1,9 @@
 extends Node
 
 signal score_changed(new_score)
+
 var score: int = 0
+
 const SCORE_SOUND = preload("res://Sounds/Score.WAV")
 
 

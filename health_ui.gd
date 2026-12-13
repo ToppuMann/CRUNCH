@@ -26,7 +26,7 @@ func _ready() -> void:
 	update_health(player.health)
 
 
-func _on_player_health_changed(new_health) -> void:
+func _on_player_health_changed(new_health: int) -> void:
 	update_health(new_health)
 
 
@@ -34,7 +34,6 @@ func update_health(current_health: float) -> void:
 	var percentage = clampf(current_health / float(player.max_health) * 100.0, 0.0, 100.0)
 
 	# UPDATE HEALTH BAR
-	health_bar.max_value = 100
 	health_bar.value = percentage
 	percentage_label.text = str(roundi(percentage))
 

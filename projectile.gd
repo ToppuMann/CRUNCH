@@ -11,13 +11,19 @@ func _ready() -> void:
 
 # PROJECTILE MOVEMENT
 func _physics_process(delta: float) -> void:
-	global_position.x += direction.x * speed * delta
+	global_position += direction * speed * delta
 
 
 # COLLISION
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Enemies") and body.has_method("take_damage"):
-		body.take_damage(damage)
+		var player = get_tree().get_first_node_in_group("Player")
+		var final_damage = damage
 
-	if body.name != "Player":
+		if player:
+			final_damage *= player.damage_multiplier
+
+		body.take_damage(roundi(final_damage))
+
+	if not body.is_in_group("Player"):
 		queue_free()
