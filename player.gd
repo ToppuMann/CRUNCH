@@ -3,9 +3,15 @@ extends CharacterBody2D
 signal health_changed(new_health)
 
 # MOVEMENT
+<<<<<<< Updated upstream
 var SPEED = 500
+=======
+const SPEED = 500.0
+>>>>>>> Stashed changes
 const JUMP_VELOCITY = -1200.0
 const CLIMB_SPEED = 450.0
+const dash_speed = 1000.0
+var dashing = false
 
 # SHOOTING
 @export var projectile_scene: PackedScene
@@ -109,6 +115,20 @@ func update_score_display(value: float) -> void:
 func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
+	if Input.is_action_just_pressed("dash"):
+		dashing = true
+		$dash_timer.start()
+
+	var direction = Input.get_axis("ui_left", "ui_right")
+
+	if direction:
+		if dashing:
+			velocity.x = direction * dash_speed
+		else:
+			velocity.x = direction * SPEED
+
+	move_and_slide()
+
 
 	# LADDER
 	if not can_climb:
@@ -127,10 +147,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y += get_gravity().y * 3.0 * delta if not is_on_floor() else 0.0
 
-	# HORIZONTAL MOVEMENT
-	var direction = Input.get_axis("ui_left", "ui_right")
 
-	velocity.x = direction * SPEED + conveyor_velocity.x
+	
 
 	if direction != 0:
 		facing_direction = int(direction)
@@ -258,3 +276,12 @@ func respawn() -> void:
 func _on_respawn_button_pressed() -> void:
 	respawn_sound.play()
 	respawn()
+
+
+func _on_dash_timer_timeout() -> void:
+	dashing = false
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		body.speed = 1000.0

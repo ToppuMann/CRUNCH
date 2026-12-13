@@ -194,6 +194,10 @@ attack={
 "script": null
 )]
 }
+dash={
+"deadzone": 0.2,
+"events": []
+}
 
 [physics]
 
