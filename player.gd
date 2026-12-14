@@ -272,7 +272,7 @@ func _on_respawn_button_pressed() -> void:
 func activate_damage_boost() -> void:
 	damage_multiplier = 2.0
 	damage_boost_timer.start()
-	$PlayerSprite.modulate = Color(0.7, 1.0, 0.7)
+	$PlayerSprite.modulate = Color(0.0, 0.645, 0.151, 1.0)
 	print("Damage Boost Activated!")
 
 
